@@ -308,6 +308,10 @@ class ScoreHud:
         menu_selected_index=0,
         volume_percentage=100,
     ):
+        # Minimized windows can report an empty framebuffer.
+        if framebuffer_width == 0 or framebuffer_height == 0:
+            return
+
         if show_menu:
             self._render_menu(
                 framebuffer_width,

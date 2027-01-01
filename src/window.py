@@ -27,7 +27,7 @@ class Window:
 
     def framebuffer_resize(self, window, width, height):
         # Sizes are in pixels, which differ from window units on HiDPI displays.
-        if height == 0:
+        if width == 0 or height == 0:
             return
 
         glViewport(0, 0, width, height)
