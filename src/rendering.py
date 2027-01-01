@@ -124,6 +124,8 @@ class Ground:
 
 class Shader:
     def __init__(self):
+        # macOS core profiles reject program validation when no vertex array is bound.
+        glBindVertexArray(glGenVertexArrays(1))
         self.program = compileProgram(
             compileShader(VERTEX_SHADER_SOURCE, GL_VERTEX_SHADER),
             compileShader(FRAGMENT_SHADER_SOURCE, GL_FRAGMENT_SHADER),
