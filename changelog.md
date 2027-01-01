@@ -1,5 +1,9 @@
 # Miauzilla's changelog
 
+## Version 1.3.1:
+-   Moved the diagonal cameras forward to reduce the empty space behind Miauzilla.
+-   By: A.L.
+
 ## Version 1.3.0:
 -   Revived the runtime so the game initializes explicitly instead of doing heavy work at import time.
 -   Fixed Python-modern compatibility issues in obstacle spawning and OpenGL buffer setup.
