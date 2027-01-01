@@ -1,6 +1,6 @@
 # Miauzilla
 
-Miauzilla is a small 3D endless runner built with Python, GLFW, PyOpenGL, and pygame. You control a giant cat made of cubes and crash into buildings to score points.
+Miauzilla is a small 3D endless runner built with Python, GLFW, PyOpenGL, and pygame-ce. You control a giant cat made of cubes and crash into buildings to score points.
 
 ## Current status
 
@@ -29,6 +29,8 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
+
+The project uses `pygame-ce`, which cannot be installed alongside `pygame`. If your environment already has `pygame`, run `python -m pip uninstall pygame` first.
 
 ## Run
 
