@@ -2,6 +2,7 @@
 
 ## Version 1.3.1:
 -   Moved the diagonal cameras forward to reduce the empty space behind Miauzilla.
+-   Fixed a crash when the window is minimized on systems that report an empty framebuffer.
 -   By: A.L.
 
 ## Version 1.3.0:
