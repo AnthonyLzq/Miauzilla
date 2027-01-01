@@ -1,5 +1,16 @@
 # Miauzilla's changelog
 
+## Version 1.3.0:
+-   Revived the runtime so the game initializes explicitly instead of doing heavy work at import time.
+-   Fixed Python-modern compatibility issues in obstacle spawning and OpenGL buffer setup.
+-   Updated shaders and window creation for a desktop OpenGL context.
+-   Added reproducible dependency installation through `requirements.txt`.
+-   Fixed a startup crash on macOS caused by validating shaders without a bound vertex array.
+-   Fixed the scene shrinking after a window resize on HiDPI displays.
+-   Replaced `pygame` with `pygame-ce` to support Python 3.14 and newer.
+-   Updated `readme.md` with current setup and controls.
+-   By: Copilot.
+
 ## Version 1.0.0:
 -   Drawing a multicolored triangle on the scene using _Modern OpenGL_.
 -   By: A.L.
