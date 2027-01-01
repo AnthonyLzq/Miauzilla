@@ -72,13 +72,13 @@ class Game:
             pyrr.Vector3(CAMERA_UP_VECTOR),
         )
         self.translate_cube_z = pyrr.Vector3([0.0, 0.0, 0.1])
-        self.last_frame_time = glfw.get_time()
         self.audio = AudioManager()
         self.window = Window(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE, self)
 
         self._create_scene()
         self.audio.initialize()
         self.hud = ScoreHud()
+        self.last_frame_time = glfw.get_time()
 
     def _texture(self, index):
         return self.texture_surfaces[index], self.texture_data[index]
