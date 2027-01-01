@@ -22,10 +22,11 @@ class Window:
             raise RuntimeError("glfw window could not be created")
 
         glfw.make_context_current(self.win)
-        glfw.set_window_size_callback(self.win, self.window_resize)
+        glfw.set_framebuffer_size_callback(self.win, self.framebuffer_resize)
         glfw.set_key_callback(self.win, self.key_event)
 
-    def window_resize(self, window, width, height):
+    def framebuffer_resize(self, window, width, height):
+        # Sizes are in pixels, which differ from window units on HiDPI displays.
         if height == 0:
             return
 

@@ -6,6 +6,7 @@
 -   Updated shaders and window creation for a desktop OpenGL context.
 -   Added reproducible dependency installation through `requirements.txt`.
 -   Fixed a startup crash on macOS caused by validating shaders without a bound vertex array.
+-   Fixed the scene shrinking after a window resize on HiDPI displays.
 -   Updated `readme.md` with current setup and controls.
 -   By: Copilot.
 
