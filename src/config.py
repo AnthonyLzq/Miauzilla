@@ -29,6 +29,15 @@ LEFT_DIAGONAL_CAMERA_EYE = [-10.0, 8.0, -1.5]
 DIAGONAL_CAMERA_TARGET = [0.0, 1.5, -5.5]
 CAMERA_UP_VECTOR = [0.0, 1.0, 0.0]
 
+# Lights: each camera has its own default light, the fixed ones are shared
+DEFAULT_CAMERA_LIGHT = [0.0, 0.0, 1.0]
+RIGHT_DIAGONAL_CAMERA_LIGHT = [0.9, 0.5, 0.6]
+LEFT_DIAGONAL_CAMERA_LIGHT = [-0.9, 0.5, 0.6]
+FIXED_LIGHTS = [
+    [0.0, 1.0, 0.0],  # top
+    [1.0, 0.0, 0.0],  # right
+]
+
 # Assets
 TEXTURE_PATHS = [
     BASE_DIR / "textures" / "02-obstacle.png",

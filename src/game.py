@@ -39,14 +39,18 @@ from .config import (
     CAT_Z_BOUNDS,
     COLLISION_DEPTH,
     DEFAULT_CAMERA_EYE,
+    DEFAULT_CAMERA_LIGHT,
     DEFAULT_CAMERA_TARGET,
     DIAGONAL_CAMERA_TARGET,
+    FIXED_LIGHTS,
     LEFT_DIAGONAL_CAMERA_EYE,
+    LEFT_DIAGONAL_CAMERA_LIGHT,
     MAX_FRAME_TIME,
     MAX_SIMULATION_STEP,
     OBSTACLE_COUNT,
     OBSTACLE_SPEED,
     RIGHT_DIAGONAL_CAMERA_EYE,
+    RIGHT_DIAGONAL_CAMERA_LIGHT,
     WINDOW_HEIGHT,
     WINDOW_TITLE,
     WINDOW_WIDTH,
@@ -55,6 +59,16 @@ from .geometry import CUBE_INDICES, QUAD_INDICES
 from .hud import ScoreHud
 from .rendering import Cube, Ground, Shader
 from .window import Window
+
+
+# In the order the camera key cycles through them.
+CAMERAS = [
+    (DEFAULT_CAMERA_EYE, DEFAULT_CAMERA_TARGET, DEFAULT_CAMERA_LIGHT),
+    (RIGHT_DIAGONAL_CAMERA_EYE, DIAGONAL_CAMERA_TARGET, RIGHT_DIAGONAL_CAMERA_LIGHT),
+    (LEFT_DIAGONAL_CAMERA_EYE, DIAGONAL_CAMERA_TARGET, LEFT_DIAGONAL_CAMERA_LIGHT),
+]
+BEHIND_CAMERA = 0
+MENU_CAMERA = 1
 
 
 class Game:
@@ -70,15 +84,11 @@ class Game:
         self.menu_selected_index = 0
         self.menu_visible = True
         self.paused = False
-        self.view = pyrr.matrix44.create_look_at(
-            pyrr.Vector3(RIGHT_DIAGONAL_CAMERA_EYE),
-            pyrr.Vector3(DIAGONAL_CAMERA_TARGET),
-            pyrr.Vector3(CAMERA_UP_VECTOR),
-        )
         self.audio = AudioManager()
         self.window = Window(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE, self)
 
         self._create_scene()
+        self._set_camera(MENU_CAMERA)
         self.audio.initialize()
         self.hud = ScoreHud()
         self.last_frame_time = glfw.get_time()
@@ -144,42 +154,31 @@ class Game:
             45, framebuffer_width / framebuffer_height, 0.1, 1000
         )
         glUniformMatrix4fv(self.projection_uniform_location, 1, GL_FALSE, projection)
-        glUniform3f(self.light_direction_uniform_location, 0.0, 0.0, 1.0)
+
+    def _set_camera(self, index):
+        eye, target, self.camera_light = CAMERAS[index]
+        self.view = pyrr.matrix44.create_look_at(
+            pyrr.Vector3(eye),
+            pyrr.Vector3(target),
+            pyrr.Vector3(CAMERA_UP_VECTOR),
+        )
+        self.window.mode_perspective = index
+        self._update_light()
+
+    def _update_light(self):
+        lights = [self.camera_light, *FIXED_LIGHTS]
+        glUseProgram(self.shader.program)
+        glUniform3f(
+            self.light_direction_uniform_location, *lights[self.window.light_perspective]
+        )
 
     def cycle_camera(self):
-        if self.window.mode_perspective == 0:
-            self.view = pyrr.matrix44.create_look_at(
-                pyrr.Vector3(RIGHT_DIAGONAL_CAMERA_EYE),
-                pyrr.Vector3(DIAGONAL_CAMERA_TARGET),
-                pyrr.Vector3(CAMERA_UP_VECTOR),
-            )
-            self.window.mode_perspective = 1
-        elif self.window.mode_perspective == 1:
-            self.view = pyrr.matrix44.create_look_at(
-                pyrr.Vector3(LEFT_DIAGONAL_CAMERA_EYE),
-                pyrr.Vector3(DIAGONAL_CAMERA_TARGET),
-                pyrr.Vector3(CAMERA_UP_VECTOR),
-            )
-            self.window.mode_perspective = 2
-        else:
-            self.view = pyrr.matrix44.create_look_at(
-                pyrr.Vector3(DEFAULT_CAMERA_EYE),
-                pyrr.Vector3(DEFAULT_CAMERA_TARGET),
-                pyrr.Vector3(CAMERA_UP_VECTOR),
-            )
-            self.window.mode_perspective = 0
+        self._set_camera((self.window.mode_perspective + 1) % len(CAMERAS))
 
     def cycle_light(self):
-        glUseProgram(self.shader.program)
-        if self.window.light_perspective == 0:
-            glUniform3f(self.light_direction_uniform_location, 0.0, 0.0, 1.0)
-            self.window.light_perspective = 1
-        elif self.window.light_perspective == 1:
-            glUniform3f(self.light_direction_uniform_location, 0.0, 1.0, 0.0)
-            self.window.light_perspective = 2
-        else:
-            glUniform3f(self.light_direction_uniform_location, 1.0, 0.0, 0.0)
-            self.window.light_perspective = 0
+        light_count = 1 + len(FIXED_LIGHTS)
+        self.window.light_perspective = (self.window.light_perspective + 1) % light_count
+        self._update_light()
 
     def toggle_pause(self):
         if self.menu_visible:
@@ -195,12 +194,7 @@ class Game:
     def start_game(self):
         self.menu_visible = False
         self.paused = False
-        self.view = pyrr.matrix44.create_look_at(
-            pyrr.Vector3(DEFAULT_CAMERA_EYE),
-            pyrr.Vector3(DEFAULT_CAMERA_TARGET),
-            pyrr.Vector3(CAMERA_UP_VECTOR),
-        )
-        self.window.mode_perspective = 0
+        self._set_camera(BEHIND_CAMERA)
         self.last_frame_time = glfw.get_time()
 
     def menu_move_selection(self, delta):

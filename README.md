@@ -47,7 +47,7 @@ python miauzilla.py
 - `Left/Right` or `A/D`: adjust menu volume
 - `Enter`: confirm the selected menu option
 - `Q`: cycle camera
-- `E`: cycle light direction
+- `E`: cycle light direction (from the camera, from the top, from the right)
 - `P`: pause or resume
 - `-` / `+`: lower or raise volume
 - `Esc`: quit
