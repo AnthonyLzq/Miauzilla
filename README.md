@@ -49,7 +49,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-GitHub Actions runs them on Linux and macOS for every pull request.
+GitHub Actions runs them on Linux for every pull request. Its macOS runners have no accelerated OpenGL, so run the tests locally to check macOS.
 
 ## Controls
 
