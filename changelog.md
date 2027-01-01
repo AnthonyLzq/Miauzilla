@@ -5,6 +5,7 @@
 -   Made the obstacle speed independent of the frame rate.
 -   Lit the scene from the side of the active camera and fixed the first light change, which did nothing.
 -   Fixed a crash when the window is minimized on systems that report an empty framebuffer.
+-   Added automated tests and a GitHub Actions workflow.
 -   Removed unused textures and the GLFW warning at startup.
 -   By: A.L.
 

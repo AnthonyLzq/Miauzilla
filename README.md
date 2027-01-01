@@ -40,6 +40,17 @@ From the repository root:
 python miauzilla.py
 ```
 
+## Tests
+
+The tests open a hidden window, so they need an OpenGL-capable desktop environment:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+GitHub Actions runs them on Linux and macOS for every pull request.
+
 ## Controls
 
 - `W`, `A`, `S`, `D` or arrow keys: move Miauzilla
@@ -68,6 +79,7 @@ Movement is continuous while you hold the keys down, Miauzilla stays clamped ins
 - `src/window.py`: GLFW window and input callbacks
 - `textures/`: textures used by obstacles, the cat, the ground, and the sky
 - `music/`: background music and hit sound
+- `tests/`: automated tests
 - `changelog.md`: historical milestones for the project
 
 ## Authors
