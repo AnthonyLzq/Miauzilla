@@ -2,6 +2,7 @@
 
 ## Version 1.3.1:
 -   Moved the diagonal cameras forward to reduce the empty space behind Miauzilla.
+-   Made the obstacle speed independent of the frame rate.
 -   Fixed a crash when the window is minimized on systems that report an empty framebuffer.
 -   Removed unused textures and the GLFW warning at startup.
 -   By: A.L.
